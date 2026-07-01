@@ -89,7 +89,7 @@ mavenPublishing {
         ),
     )
 
-    coordinates(group.toString(), "library", version.toString())
+    coordinates(group.toString(), "debugdeck", version.toString())
 
     publishToMavenCentral(automaticRelease = false)
     signAllPublications()
