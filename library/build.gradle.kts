@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.maven.publish)
 }
 
-group = "com.mkglobal.app"
+group = "com.mkglobals.app"
 version = "0.1.0-alpha01"
 
 android {
@@ -100,7 +100,6 @@ mavenPublishing {
             "An in-app network inspector for Android: a Jetpack Compose debug drawer for " +
                 "inspecting HTTP requests/responses captured via an OkHttp interceptor.",
         )
-        // TODO: confirm/replace once the public GitHub repo exists under this org.
         url.set("https://github.com/MK-Global-Tech-Ventures/DebugDeck")
 
         licenses {
