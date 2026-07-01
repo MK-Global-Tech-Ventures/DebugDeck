@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debugdeck_back">Back</string>
+    <string name="debugdeck_loading">Loading…</string>
+
+    <string name="debugdeck_tab_overview">Overview</string>
+    <string name="debugdeck_tab_request">Request</string>
+    <string name="debugdeck_tab_response">Response</string>
+
+    <string name="debugdeck_status_ok">%1$d OK</string>
+    <string name="debugdeck_status_moved">%1$d Moved</string>
+    <string name="debugdeck_status_not_found">%1$d Not Found</string>
+    <string name="debugdeck_status_error">%1$d Error</string>
+    <string name="debugdeck_status_pending">Pending</string>
+    <string name="debugdeck_status_failed">Failed</string>
+
+    <string name="debugdeck_section_timing">Timing</string>
+    <string name="debugdeck_section_connection">Connection</string>
+    <string name="debugdeck_section_size">Size</string>
+    <string name="debugdeck_section_request_headers">Request headers</string>
+    <string name="debugdeck_section_response_headers">Response headers</string>
+    <string name="debugdeck_section_request_body">Request body</string>
+    <string name="debugdeck_section_response_body">Response body</string>
+
+    <string name="debugdeck_label_request_sent">Request sent</string>
+    <string name="debugdeck_label_response_received">Response received</string>
+    <string name="debugdeck_label_duration">Duration</string>
+    <string name="debugdeck_label_host">Host</string>
+    <string name="debugdeck_label_scheme">Scheme</string>
+    <string name="debugdeck_label_method">Method</string>
+    <string name="debugdeck_label_path">Path</string>
+    <string name="debugdeck_label_request_body_size">Request body</string>
+    <string name="debugdeck_label_response_body_size">Response body</string>
+
+    <string name="debugdeck_empty_body">Empty body</string>
+    <string name="debugdeck_empty_headers">No headers</string>
+
+    <string name="debugdeck_action_curl">cURL</string>
+    <string name="debugdeck_action_copy">Copy</string>
+    <string name="debugdeck_action_copy_as_curl">Copy as cURL</string>
+    <string name="debugdeck_action_share">Share</string>
+    <string name="debugdeck_toast_copied">Copied to clipboard</string>
+
+    <string name="debugdeck_share_as_text">Share as text</string>
+    <string name="debugdeck_share_as_file">Share as file</string>
+    <string name="debugdeck_share_chooser_title">Share network log</string>
+    <string name="debugdeck_share_file_chooser_title">Share network log file</string>
+    <string name="debugdeck_share_subject">DebugDeck · %1$s %2$s</string>
+    <string name="debugdeck_share_log_header">=== DebugDeck Network Log ===</string>
+    <string name="debugdeck_share_status">Status: %1$s</string>
+    <string name="debugdeck_share_duration">Duration: %1$sms</string>
+    <string name="debugdeck_share_request_headers">--- Request Headers ---</string>
+    <string name="debugdeck_share_request_body">--- Request Body ---</string>
+    <string name="debugdeck_share_response_headers">--- Response Headers ---</string>
+    <string name="debugdeck_share_response_body">--- Response Body ---</string>
+    <string name="debugdeck_share_empty">empty</string>
+    <string name="debugdeck_redacted_value">██ redacted ██</string>
+
+    <string name="debugdeck_cd_reveal_header">Reveal %1$s</string>
+    <string name="debugdeck_cd_hide_header">Hide %1$s</string>
+    <string name="debugdeck_cd_copy_body">Copy response body</string>
+    <string name="debugdeck_cd_share">Share transaction</string>
+    <string name="debugdeck_cd_copy_curl">Copy as cURL command</string>
+
+    <string name="debugdeck_unit_ms">ms</string>
+    <string name="debugdeck_unit_b">B</string>
+    <string name="debugdeck_unit_kb">KB</string>
+    <string name="debugdeck_unit_mb">MB</string>
+</resources>
