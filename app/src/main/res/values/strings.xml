@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Compose Clean Blueprint</string>
+
+    <!-- Bottom navigation labels -->
+    <string name="nav_mvvm">MVVM</string>
+    <string name="nav_mvi">MVI</string>
+</resources>
