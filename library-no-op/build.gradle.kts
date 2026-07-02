@@ -5,9 +5,6 @@ plugins {
     alias(libs.plugins.maven.publish)
 }
 
-group = "com.mkglobals.app"
-version = "0.1.0-alpha01"
-
 android {
     namespace = "io.debugdeck"
     compileSdk {
