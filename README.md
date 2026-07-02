@@ -1,9 +1,17 @@
 # DebugDeck
 
-An in-app network inspector for Android. DebugDeck captures every request/response your app
-makes through OkHttp and gives you a Jetpack Compose UI — right inside your app — to search,
-filter, and inspect them: headers, bodies with syntax-highlighted JSON, timing, status, cURL
-export, and share.
+An in-app debug toolkit for Android. DebugDeck gives you a Jetpack Compose UI — right inside your
+app — to inspect network traffic, SharedPreferences, SQLite databases, and private storage files,
+all without a USB cable or a separate tool.
+
+<p>
+  <img src="art/screenshots/dashboard.png" width="360" alt="Dashboard" />
+  <img src="art/screenshots/network_list.png" width="200" alt="Network Inspector" />
+  <img src="art/screenshots/share_sheet.png" width="200" alt="Share options" />
+  <img src="art/screenshots/preferences.png" width="200" alt="Preferences Inspector" />
+  <img src="art/screenshots/database.png" width="200" alt="Database Inspector" />
+  <img src="art/screenshots/files.png" width="200" alt="Files Inspector" />
+</p>
 
 Ships as two artifacts with an identical public API:
 
@@ -83,14 +91,23 @@ All options are set through the `DebugDeck.init` DSL:
 
 ## What you get
 
-- **Dashboard** — entry point showing capture status and a live transaction count.
+- **Dashboard** — entry point showing capture status and a live transaction count, with tiles for
+  every inspector below.
 - **Network Inspector** — searchable, filterable transaction list (by HTTP method and status
   family), each row showing method, status, path, duration, and size at a glance.
 - **Transaction detail** — Overview (timing/connection/size), Request, and Response tabs, with:
   - Syntax-highlighted, selectable JSON body viewer
   - Header redaction with tap-to-reveal
-  - Copy as cURL
-  - Share as text or as a file
+  - A share bottom sheet that lets you pick exactly which parts of a transaction (URL, headers,
+    bodies, cURL command, …) to copy or share as a file
+- **Preferences Inspector** — browses every `SharedPreferences` file the app has written, typed
+  key/value display. `EncryptedSharedPreferences` files are detected automatically and shown
+  locked (not decrypted) rather than browsable.
+- **Database Inspector** — browses every SQLite database's tables and rows, plus a bottom sheet
+  for running ad-hoc, read-only `SELECT` queries against them.
+- **Files Inspector** — browses the app's entire private storage tree (`files/`, `cache/`,
+  `databases/`, `shared_prefs/`, …), with metadata, a text/binary content preview, and secure
+  sharing via `FileProvider`.
 
 ## License
 
