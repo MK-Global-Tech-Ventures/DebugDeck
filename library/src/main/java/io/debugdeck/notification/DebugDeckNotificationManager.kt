@@ -27,7 +27,12 @@ internal class DebugDeckNotificationManager(private val context: Context) {
     }
 
     fun onTransactionCaptured(transaction: NetworkTransaction, totalCount: Int) {
-        if (!hasNotificationPermission()) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) !=
+                android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
 
         val contentIntent = PendingIntent.getActivity(
             context,
@@ -47,14 +52,6 @@ internal class DebugDeckNotificationManager(private val context: Context) {
             .build()
 
         NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
-    }
-
-    private fun hasNotificationPermission(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
-        return ContextCompat.checkSelfPermission(
-            context,
-            android.Manifest.permission.POST_NOTIFICATIONS,
-        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
     }
 
     private companion object {
