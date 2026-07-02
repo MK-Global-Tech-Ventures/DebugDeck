@@ -17,6 +17,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -52,6 +55,9 @@ internal data class DashboardTile(
 @Composable
 internal fun DashboardScreen(
     onOpenNetworkInspector: () -> Unit,
+    onOpenPreferencesInspector: () -> Unit,
+    onOpenDatabaseInspector: () -> Unit,
+    onOpenFilesInspector: () -> Unit,
     onClose: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -64,6 +70,24 @@ internal fun DashboardScreen(
             subtitle = "Inspect HTTP requests and responses captured via OkHttp",
             badgeCount = transactionCount,
             onClick = onOpenNetworkInspector,
+        ),
+        DashboardTile(
+            title = "Preferences Inspector",
+            subtitle = "Browse every SharedPreferences file stored by this app",
+            icon = Icons.Filled.Settings,
+            onClick = onOpenPreferencesInspector,
+        ),
+        DashboardTile(
+            title = "Database Inspector",
+            subtitle = "Browse tables and run read-only SQL queries against this app's databases",
+            icon = Icons.Filled.Storage,
+            onClick = onOpenDatabaseInspector,
+        ),
+        DashboardTile(
+            title = "Files Inspector",
+            subtitle = "Browse every file in this app's private storage",
+            icon = Icons.Filled.Folder,
+            onClick = onOpenFilesInspector,
         ),
     )
 

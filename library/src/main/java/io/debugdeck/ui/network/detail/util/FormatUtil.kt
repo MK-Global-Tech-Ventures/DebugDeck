@@ -7,6 +7,10 @@ import java.util.Locale
 /** Formats an epoch millis timestamp as "HH:mm:ss". */
 internal fun Long.formatAsTime(): String = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(this))
 
+/** Formats an epoch millis timestamp as "MMM d, yyyy HH:mm:ss". */
+internal fun Long.formatAsDateTime(): String =
+    SimpleDateFormat("MMM d, yyyy HH:mm:ss", Locale.getDefault()).format(Date(this))
+
 /** Formats a byte count as "X B" / "X KB" / "X MB". */
 internal fun Long.toReadableSize(): String = when {
     this < 1024 -> "$this B"

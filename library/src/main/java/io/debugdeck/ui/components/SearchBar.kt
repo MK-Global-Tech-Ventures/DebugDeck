@@ -1,4 +1,4 @@
-package io.debugdeck.ui.network.components
+package io.debugdeck.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -13,17 +13,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+/** Shared search field used by every DebugDeck list screen (Network Inspector, Preferences Inspector, ...). */
 @Composable
-internal fun NetworkSearchBar(
+internal fun DebugDeckSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
+    placeholder: String,
     modifier: Modifier = Modifier,
 ) {
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text("Search by URL, host, or path") },
+        placeholder = { Text(placeholder) },
         singleLine = true,
         shape = RoundedCornerShape(12.dp),
         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },

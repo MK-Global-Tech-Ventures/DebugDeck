@@ -31,8 +31,6 @@ import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -47,6 +45,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,7 +66,9 @@ import io.debugdeck.R
 import io.debugdeck.network.model.NetworkTransaction
 import io.debugdeck.ui.network.components.MethodBadge
 import io.debugdeck.ui.network.detail.components.ActionButton
+import io.debugdeck.ui.network.detail.components.ShareOptionsBottomSheet
 import io.debugdeck.ui.network.detail.components.StatusPill
+import io.debugdeck.ui.network.detail.util.ShareSection
 import io.debugdeck.ui.network.detail.util.formatAsTime
 import io.debugdeck.ui.network.detail.util.toReadableSizeParts
 import io.debugdeck.ui.theme.ActionCurlBg
@@ -102,8 +103,8 @@ internal fun NetworkDetailScreen(
         onToggleReveal = viewModel::toggleHeaderReveal,
         onCopyBody = { viewModel.copyBody(context) },
         onCopyAsCurl = { viewModel.copyAsCurl(context) },
-        onShareAsText = { viewModel.shareAsText(context) },
-        onShareAsFile = { viewModel.shareAsFile(context) },
+        onCopySelectedSections = { sections -> viewModel.copySelectedSections(context, sections) },
+        onShareSelectedSectionsAsFile = { sections -> viewModel.shareSelectedSectionsAsFile(context, sections) },
     )
 }
 
@@ -124,10 +125,11 @@ internal fun NetworkDetailScreenContent(
     onToggleReveal: (String) -> Unit = {},
     onCopyBody: () -> Unit = {},
     onCopyAsCurl: () -> Unit = {},
-    onShareAsText: () -> Unit = {},
-    onShareAsFile: () -> Unit = {},
+    onCopySelectedSections: (Set<ShareSection>) -> Unit = {},
+    onShareSelectedSectionsAsFile: (Set<ShareSection>) -> Unit = {},
 ) {
     val pagerState = rememberPagerState(initialPage = selectedTab.ordinal) { DetailTab.entries.size }
+    var showShareSheet by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(pagerState.currentPage) {
         onSelectTab(DetailTab.entries[pagerState.currentPage])
@@ -144,8 +146,7 @@ internal fun NetworkDetailScreenContent(
             if (transaction != null) {
                 BottomActionBar(
                     onCopyAsCurl = onCopyAsCurl,
-                    onShareAsText = onShareAsText,
-                    onShareAsFile = onShareAsFile,
+                    onShareClick = { showShareSheet = true },
                 )
             }
         },
@@ -187,6 +188,20 @@ internal fun NetworkDetailScreenContent(
                 }
             }
         }
+    }
+
+    if (showShareSheet) {
+        ShareOptionsBottomSheet(
+            onCopy = { sections ->
+                showShareSheet = false
+                onCopySelectedSections(sections)
+            },
+            onShareAsFile = { sections ->
+                showShareSheet = false
+                onShareSelectedSectionsAsFile(sections)
+            },
+            onDismiss = { showShareSheet = false },
+        )
     }
 }
 
@@ -395,11 +410,8 @@ private fun DetailTab.label(): String = when (this) {
 @Composable
 private fun BottomActionBar(
     onCopyAsCurl: () -> Unit,
-    onShareAsText: () -> Unit,
-    onShareAsFile: () -> Unit,
+    onShareClick: () -> Unit,
 ) {
-    var shareMenuExpanded by remember { mutableStateOf(false) }
-
     Surface(tonalElevation = 0.dp, shadowElevation = 0.dp, modifier = Modifier.fillMaxWidth()) {
         Column {
             HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
@@ -418,36 +430,15 @@ private fun BottomActionBar(
                     onClick = onCopyAsCurl,
                     modifier = Modifier.weight(1f),
                 )
-                Box(modifier = Modifier.weight(1f)) {
-                    ActionButton(
-                        text = stringResource(R.string.debugdeck_action_share),
-                        icon = Icons.Outlined.Share,
-                        background = ActionShareBg,
-                        textColor = ActionShareText,
-                        contentDescription = stringResource(R.string.debugdeck_cd_share),
-                        onClick = { shareMenuExpanded = true },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    DropdownMenu(
-                        expanded = shareMenuExpanded,
-                        onDismissRequest = { shareMenuExpanded = false },
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.debugdeck_share_as_text)) },
-                            onClick = {
-                                shareMenuExpanded = false
-                                onShareAsText()
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.debugdeck_share_as_file)) },
-                            onClick = {
-                                shareMenuExpanded = false
-                                onShareAsFile()
-                            },
-                        )
-                    }
-                }
+                ActionButton(
+                    text = stringResource(R.string.debugdeck_action_share),
+                    icon = Icons.Outlined.Share,
+                    background = ActionShareBg,
+                    textColor = ActionShareText,
+                    contentDescription = stringResource(R.string.debugdeck_cd_share),
+                    onClick = onShareClick,
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
     }

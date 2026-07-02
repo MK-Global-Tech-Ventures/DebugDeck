@@ -10,9 +10,10 @@ import io.debugdeck.DebugDeck
 import io.debugdeck.R
 import io.debugdeck.network.model.NetworkTransaction
 import io.debugdeck.ui.navigation.DebugDeckRoutes
+import io.debugdeck.ui.network.detail.util.ShareSection
+import io.debugdeck.ui.network.detail.util.copySelectedSections
 import io.debugdeck.ui.network.detail.util.copyToClipboard
-import io.debugdeck.ui.network.detail.util.shareTransactionAsFile
-import io.debugdeck.ui.network.detail.util.shareTransactionAsText
+import io.debugdeck.ui.network.detail.util.shareSelectedSectionsAsFile
 import io.debugdeck.ui.network.detail.util.toCurlCommand
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -71,14 +72,15 @@ internal class NetworkDetailViewModel(
         showCopiedToast(context)
     }
 
-    fun shareAsText(context: Context) {
+    fun copySelectedSections(context: Context, sections: Set<ShareSection>) {
         val transaction = _uiState.value.transaction ?: return
-        context.shareTransactionAsText(transaction, redactedKeys())
+        context.copySelectedSections(transaction, sections, redactedKeys())
+        showCopiedToast(context)
     }
 
-    fun shareAsFile(context: Context) {
+    fun shareSelectedSectionsAsFile(context: Context, sections: Set<ShareSection>) {
         val transaction = _uiState.value.transaction ?: return
-        context.shareTransactionAsFile(transaction, redactedKeys())
+        context.shareSelectedSectionsAsFile(transaction, sections, redactedKeys())
     }
 
     private fun redactedKeys(): Set<String> =

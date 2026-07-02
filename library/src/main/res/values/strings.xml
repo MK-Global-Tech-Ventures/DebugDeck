@@ -41,7 +41,6 @@
     <string name="debugdeck_action_share">Share</string>
     <string name="debugdeck_toast_copied">Copied to clipboard</string>
 
-    <string name="debugdeck_share_as_text">Share as text</string>
     <string name="debugdeck_share_as_file">Share as file</string>
     <string name="debugdeck_share_chooser_title">Share network log</string>
     <string name="debugdeck_share_file_chooser_title">Share network log file</string>
@@ -55,6 +54,14 @@
     <string name="debugdeck_share_response_body">--- Response Body ---</string>
     <string name="debugdeck_share_empty">empty</string>
     <string name="debugdeck_redacted_value">██ redacted ██</string>
+
+    <string name="debugdeck_share_sheet_title">Share Request</string>
+    <string name="debugdeck_share_sheet_subtitle">Select what to include</string>
+    <string name="debugdeck_share_section_url">URL &amp; Method</string>
+    <string name="debugdeck_share_section_status">Status &amp; Duration</string>
+    <string name="debugdeck_share_section_curl">cURL Command</string>
+    <string name="debugdeck_action_select_all">Select all</string>
+    <string name="debugdeck_action_deselect_all">Deselect all</string>
 
     <string name="debugdeck_cd_reveal_header">Reveal %1$s</string>
     <string name="debugdeck_cd_hide_header">Hide %1$s</string>

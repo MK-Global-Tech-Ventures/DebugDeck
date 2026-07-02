@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import io.debugdeck.network.model.NetworkTransaction
 import io.debugdeck.network.model.TransactionStatus
 import io.debugdeck.ui.network.detail.components.HeaderRow
+import io.debugdeck.ui.network.detail.components.ShareOptionsBottomSheet
 import io.debugdeck.ui.network.detail.components.StatusPill
 import io.debugdeck.ui.theme.DebugDeckTheme
 
@@ -123,5 +124,13 @@ private fun StatusPillPreview() {
             StatusPill(500, TransactionStatus.Complete)
             StatusPill(null, TransactionStatus.Requested)
         }
+    }
+}
+
+@Preview(showBackground = true, name = "Share Options Sheet")
+@Composable
+private fun ShareOptionsBottomSheetPreview() {
+    DebugDeckTheme {
+        ShareOptionsBottomSheet(onCopy = {}, onShareAsFile = {}, onDismiss = {})
     }
 }

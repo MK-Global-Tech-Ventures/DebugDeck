@@ -40,8 +40,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.debugdeck.ui.components.DebugDeckSearchBar
 import io.debugdeck.ui.network.components.NetworkFilterChip
-import io.debugdeck.ui.network.components.NetworkSearchBar
 import io.debugdeck.ui.network.components.TransactionCard
 import io.debugdeck.ui.theme.MethodPatchBg
 import io.debugdeck.ui.theme.MethodPatchText
@@ -120,9 +120,10 @@ internal fun NetworkListScreenContent(
         },
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            NetworkSearchBar(
+            DebugDeckSearchBar(
                 query = uiState.searchQuery,
                 onQueryChange = onSearchQueryChange,
+                placeholder = "Search by URL, host, or path",
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
 

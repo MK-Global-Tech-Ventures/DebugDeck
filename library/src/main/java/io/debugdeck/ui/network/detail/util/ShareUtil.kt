@@ -10,11 +10,15 @@ import java.io.File
 private const val FILE_PROVIDER_AUTHORITY_SUFFIX = ".debugdeck.fileprovider"
 
 /**
- * Builds a human-readable network log for [transaction]. Header names found in [redactedKeys]
- * (case-insensitive, e.g. "authorization") have their value masked rather than included verbatim
- * — shared logs must not leak bearer tokens or session cookies.
+ * Builds a human-readable network log containing only the selected [sections] of [transaction].
+ * Header names found in [redactedKeys] (case-insensitive, e.g. "authorization") have their value
+ * masked rather than included verbatim — shared logs must not leak bearer tokens or session cookies.
  */
-private fun Context.buildShareLog(transaction: NetworkTransaction, redactedKeys: Set<String>): String {
+private fun Context.buildSelectedShareContent(
+    transaction: NetworkTransaction,
+    sections: Set<ShareSection>,
+    redactedKeys: Set<String>,
+): String {
     val redactedValue = getString(R.string.debugdeck_redacted_value)
     val emptyBody = getString(R.string.debugdeck_share_empty)
 
@@ -39,44 +43,58 @@ private fun Context.buildShareLog(transaction: NetworkTransaction, redactedKeys:
 
     return buildString {
         appendLine(getString(R.string.debugdeck_share_log_header))
-        appendLine("${transaction.method} ${transaction.url}")
-        appendLine(getString(R.string.debugdeck_share_status, transaction.responseCode?.toString() ?: "—"))
-        appendLine(getString(R.string.debugdeck_share_duration, transaction.durationMs?.toString() ?: "—"))
-        appendLine()
-        appendLine(getString(R.string.debugdeck_share_request_headers))
-        appendLine(transaction.requestHeaders.formatted())
-        appendLine()
-        appendLine(getString(R.string.debugdeck_share_request_body))
-        appendLine(transaction.requestBody?.takeIf { it.isNotBlank() }?.scrubbed() ?: emptyBody)
-        appendLine()
-        appendLine(getString(R.string.debugdeck_share_response_headers))
-        appendLine(transaction.responseHeaders.formatted())
-        appendLine()
-        appendLine(getString(R.string.debugdeck_share_response_body))
-        appendLine(transaction.responseBody?.takeIf { it.isNotBlank() }?.scrubbed() ?: emptyBody)
+        if (ShareSection.URL in sections) {
+            appendLine("${transaction.method} ${transaction.url}")
+        }
+        if (ShareSection.STATUS in sections) {
+            appendLine(getString(R.string.debugdeck_share_status, transaction.responseCode?.toString() ?: "—"))
+            appendLine(getString(R.string.debugdeck_share_duration, transaction.durationMs?.toString() ?: "—"))
+        }
+        if (ShareSection.REQUEST_HEADERS in sections) {
+            appendLine()
+            appendLine(getString(R.string.debugdeck_share_request_headers))
+            appendLine(transaction.requestHeaders.formatted())
+        }
+        if (ShareSection.REQUEST_BODY in sections) {
+            appendLine()
+            appendLine(getString(R.string.debugdeck_share_request_body))
+            appendLine(transaction.requestBody?.takeIf { it.isNotBlank() }?.scrubbed() ?: emptyBody)
+        }
+        if (ShareSection.RESPONSE_HEADERS in sections) {
+            appendLine()
+            appendLine(getString(R.string.debugdeck_share_response_headers))
+            appendLine(transaction.responseHeaders.formatted())
+        }
+        if (ShareSection.RESPONSE_BODY in sections) {
+            appendLine()
+            appendLine(getString(R.string.debugdeck_share_response_body))
+            appendLine(transaction.responseBody?.takeIf { it.isNotBlank() }?.scrubbed() ?: emptyBody)
+        }
+        if (ShareSection.CURL in sections) {
+            appendLine()
+            appendLine(getString(R.string.debugdeck_share_section_curl))
+            appendLine(transaction.toCurlCommand())
+        }
     }
 }
 
-/** Shares [transaction] as inline plain text via the system share sheet. */
-internal fun Context.shareTransactionAsText(transaction: NetworkTransaction, redactedKeys: Set<String>) {
-    val text = buildShareLog(transaction, redactedKeys)
-
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, text)
-        putExtra(Intent.EXTRA_SUBJECT, getString(R.string.debugdeck_share_subject, transaction.method, transaction.path))
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
-    startActivity(
-        Intent.createChooser(intent, getString(R.string.debugdeck_share_chooser_title)).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        },
-    )
+/** Copies the selected [sections] of [transaction] to the system clipboard as plain text. */
+internal fun Context.copySelectedSections(
+    transaction: NetworkTransaction,
+    sections: Set<ShareSection>,
+    redactedKeys: Set<String>,
+) {
+    val text = buildSelectedShareContent(transaction, sections, redactedKeys)
+    copyToClipboard(getString(R.string.debugdeck_share_sheet_title), text)
 }
 
-/** Writes [transaction] to a cached `.txt` file and shares it as a file attachment. */
-internal fun Context.shareTransactionAsFile(transaction: NetworkTransaction, redactedKeys: Set<String>) {
-    val text = buildShareLog(transaction, redactedKeys)
+/** Writes the selected [sections] of [transaction] to a cached `.txt` file and shares it as a file attachment. */
+internal fun Context.shareSelectedSectionsAsFile(
+    transaction: NetworkTransaction,
+    sections: Set<ShareSection>,
+    redactedKeys: Set<String>,
+) {
+    val text = buildSelectedShareContent(transaction, sections, redactedKeys)
 
     val shareDir = File(cacheDir, "debugdeck").apply { mkdirs() }
     val fileName = "debugdeck-${transaction.method.lowercase()}-${transaction.id}-${System.currentTimeMillis()}.txt"
