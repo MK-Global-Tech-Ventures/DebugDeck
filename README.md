@@ -5,7 +5,7 @@ app — to inspect network traffic, SharedPreferences, SQLite databases, and pri
 all without a USB cable or a separate tool.
 
 <p>
-  <img src="art/screenshots/dashboard.png" width="360" alt="Dashboard" />
+  <img src="art/screenshots/dashboard.png" width="200" alt="Dashboard" />
   <img src="art/screenshots/network_list.png" width="200" alt="Network Inspector" />
   <img src="art/screenshots/share_sheet.png" width="200" alt="Share options" />
   <img src="art/screenshots/preferences.png" width="200" alt="Preferences Inspector" />
