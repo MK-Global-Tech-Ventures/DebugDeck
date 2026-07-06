@@ -29,8 +29,8 @@ dependencies ever ship to production.
 
 ```kotlin
 dependencies {
-    debugImplementation("com.mkglobals.app:debugdeck:0.1.0-alpha01")
-    releaseImplementation("com.mkglobals.app:debugdeck-no-op:0.1.0-alpha01")
+    debugImplementation("com.mkglobals.app:debugdeck:0.1.0-alpha04")
+    releaseImplementation("com.mkglobals.app:debugdeck-no-op:0.1.0-alpha04")
 }
 ```
 
