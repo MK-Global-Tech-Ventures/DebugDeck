@@ -18,9 +18,9 @@ import io.debugdeck.ui.theme.DebugDeckTheme
 
 private val previewTransaction = NetworkTransaction(
     method = "GET",
-    url = "https://server-api.stage.aggdirect.dev/REST/umobile/roles/list",
-    host = "server-api.stage.aggdirect.dev",
-    path = "/REST/umobile/roles/list",
+    url = "https://api.example.com/api/v1/roles/list",
+    host = "api.example.com",
+    path = "/api/v1/roles/list",
     scheme = "https",
     requestDate = System.currentTimeMillis() - 297,
     responseDate = System.currentTimeMillis(),
@@ -44,7 +44,7 @@ private val previewTransaction = NetworkTransaction(
           "data": [
             {
               "roles_id": "dc0328a7-ddba-4975-9b20-4c2a31b5a2e9",
-              "roles_type": "Driver"
+              "roles_type": "Admin"
             }
           ]
         }
@@ -54,21 +54,21 @@ private val previewTransaction = NetworkTransaction(
 )
 
 private val longContentTransaction = previewTransaction.copy(
-    host = "server-api.stage.aggdirect.dev",
-    path = "/REST/umobile/v2/fleet/vehicles/9912/trips/active/segments" +
-        "?include=driver,route,telemetry&expand=true&locale=en-US&timezone=America%2FLos_Angeles",
+    host = "api.example.com",
+    path = "/api/v2/orders/9912/shipments/active/items" +
+        "?include=customer,warehouse,tracking&expand=true&locale=en-US&timezone=America%2FLos_Angeles",
     requestHeaders = mapOf(
-        "Authorization" to "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwi" +
-            "aWF0IjoxNTE2MjM5MDIyLCJyb2xlIjoiZmxlZXRfYWRtaW4iLCJzY29wZSI6InJlYWQ6dHJpcHMgd3JpdGU6dHJpcHMifQ." +
+        "Authorization" to "Bearer eyJhbGciOiJIUzI1NiJ9." +
+            "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkphbmUgRG9lIiwiaWF0IjoxNzAwMDAwMDAwLCJyb2xlIjoiYWRtaW4iLCJzY29wZSI6InJlYWQ6b3JkZXJzIHdyaXRlOm9yZGVycyJ9." +
             "dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
         "Cookie" to "session_id=a1b2c3d4e5f6; csrf_token=9f8e7d6c5b4a; theme=dark; locale=en-US; " +
-            "consent=analytics_on,marketing_off,functional_on; referrer=https://app.aggdirect.dev/fleet/overview",
+            "consent=analytics_on,marketing_off,functional_on; referrer=https://app.example.com/dashboard/overview",
     ),
     responseHeaders = mapOf(
         "content-type" to "application/json; charset=utf-8",
         "server" to "nginx/1.31.2 + Apache/2.4.41 (Ubuntu) OpenSSL/1.1.1f mod_wsgi/4.6.8 Python/3.8.10",
         "content-security-policy" to "default-src 'self'; script-src 'self' 'unsafe-inline' " +
-            "https://cdn.aggdirect.dev; connect-src 'self' https://api.aggdirect.dev wss://realtime.aggdirect.dev",
+            "https://cdn.example.com; connect-src 'self' https://api.example.com wss://realtime.example.com",
     ),
 )
 

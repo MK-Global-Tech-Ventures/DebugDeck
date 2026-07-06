@@ -18,8 +18,8 @@ private fun previewTransaction(
 ) = NetworkTransaction(
     id = id,
     method = method,
-    url = "https://server-api.stage.aggdirect.dev$path",
-    host = "server-api.stage.aggdirect.dev",
+    url = "https://api.example.com$path",
+    host = "api.example.com",
     path = path,
     scheme = "https",
     requestDate = System.currentTimeMillis() - (durationMs ?: 0),
@@ -40,7 +40,7 @@ private val previewTransactions = listOf(
     previewTransaction(
         id = 1,
         method = "GET",
-        path = "/REST/umobile/roles/list",
+        path = "/api/v1/roles/list",
         responseCode = 200,
         durationMs = 297,
         responseContentLength = 276,
@@ -49,7 +49,7 @@ private val previewTransactions = listOf(
     previewTransaction(
         id = 2,
         method = "POST",
-        path = "/REST/umobile/auth/login",
+        path = "/api/v1/auth/login",
         responseCode = 401,
         durationMs = 142,
         responseContentLength = 58,
@@ -58,7 +58,7 @@ private val previewTransactions = listOf(
     previewTransaction(
         id = 3,
         method = "GET",
-        path = "/REST/umobile/loads/active",
+        path = "/api/v1/orders/active",
         responseCode = 500,
         durationMs = 1893,
         responseContentLength = 312,
@@ -67,7 +67,7 @@ private val previewTransactions = listOf(
     previewTransaction(
         id = 4,
         method = "PUT",
-        path = "/REST/umobile/profile/update",
+        path = "/api/v1/profile/update",
         responseCode = null,
         durationMs = null,
         responseContentLength = null,
@@ -76,7 +76,7 @@ private val previewTransactions = listOf(
     previewTransaction(
         id = 5,
         method = "DELETE",
-        path = "/REST/umobile/documents/9912",
+        path = "/api/v1/documents/9912",
         responseCode = null,
         durationMs = null,
         responseContentLength = null,
