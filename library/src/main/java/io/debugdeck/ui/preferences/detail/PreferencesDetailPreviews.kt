@@ -19,6 +19,8 @@ private val previewEntries = listOf(
 
 private val previewUiState = PreferencesDetailUiState(
     fileName = "com.example.app_preferences",
+    sizeBytes = 1_845,
+    lastModified = 1_783_014_089_186L,
     allEntries = previewEntries,
     searchQuery = "",
     isLoading = false,

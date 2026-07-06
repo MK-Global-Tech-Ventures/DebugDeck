@@ -7,11 +7,11 @@ import io.debugdeck.preferences.model.PreferenceFile
 import io.debugdeck.ui.theme.DebugDeckTheme
 
 private val previewFiles = listOf(
-    PreferenceFile(name = "com.example.app_preferences", entryCount = 12),
-    PreferenceFile(name = "user_session", entryCount = 4),
-    PreferenceFile(name = "secure_prefs", entryCount = 5, isEncrypted = true),
-    PreferenceFile(name = "feature_flags", entryCount = 27),
-    PreferenceFile(name = "WebViewChromiumPrefs", entryCount = 3),
+    PreferenceFile(name = "com.example.app_preferences", entryCount = 12, sizeBytes = 1_845, lastModified = System.currentTimeMillis()),
+    PreferenceFile(name = "user_session", entryCount = 4, sizeBytes = 251, lastModified = System.currentTimeMillis()),
+    PreferenceFile(name = "secure_prefs", entryCount = 5, sizeBytes = 1_024, lastModified = System.currentTimeMillis(), isEncrypted = true),
+    PreferenceFile(name = "feature_flags", entryCount = 27, sizeBytes = 3_402, lastModified = System.currentTimeMillis()),
+    PreferenceFile(name = "WebViewChromiumPrefs", entryCount = 3, sizeBytes = 487, lastModified = System.currentTimeMillis()),
 )
 
 private val previewUiState = PreferencesListUiState(

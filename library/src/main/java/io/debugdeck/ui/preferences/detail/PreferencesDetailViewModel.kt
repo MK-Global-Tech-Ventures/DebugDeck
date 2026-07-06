@@ -15,6 +15,8 @@ import kotlinx.coroutines.launch
 
 internal data class PreferencesDetailUiState(
     val fileName: String = "",
+    val sizeBytes: Long = 0,
+    val lastModified: Long = 0,
     val allEntries: List<PreferenceEntry> = emptyList(),
     val searchQuery: String = "",
     val isLoading: Boolean = true,
@@ -46,7 +48,15 @@ internal class PreferencesDetailViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             val entries = repository.readEntries(fileName)
-            _uiState.update { it.copy(allEntries = entries, isLoading = false) }
+            val metadata = repository.fileMetadata(fileName)
+            _uiState.update {
+                it.copy(
+                    allEntries = entries,
+                    sizeBytes = metadata.sizeBytes,
+                    lastModified = metadata.lastModified,
+                    isLoading = false,
+                )
+            }
         }
     }
 

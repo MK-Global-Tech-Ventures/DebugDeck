@@ -11,5 +11,7 @@ package io.debugdeck.preferences.model
 internal data class PreferenceFile(
     val name: String,
     val entryCount: Int,
+    val sizeBytes: Long,
+    val lastModified: Long,
     val isEncrypted: Boolean = false,
 )

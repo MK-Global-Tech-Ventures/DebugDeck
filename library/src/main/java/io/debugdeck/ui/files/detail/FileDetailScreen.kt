@@ -37,6 +37,7 @@ import io.debugdeck.ui.network.detail.components.DetailSectionCard
 import io.debugdeck.ui.network.detail.components.EmptyStateCard
 import io.debugdeck.ui.network.detail.components.JsonBodyViewer
 import io.debugdeck.ui.network.detail.components.SectionHeader
+import io.debugdeck.ui.network.detail.util.fileFormatLabel
 import io.debugdeck.ui.network.detail.util.formatAsDateTime
 import io.debugdeck.ui.network.detail.util.toReadableSize
 
@@ -111,6 +112,8 @@ internal fun FileDetailScreenContent(
             DetailSectionCard {
                 SectionHeader(title = "File Info", icon = Icons.Outlined.Info)
                 KeyValueCard(label = "Path", value = entry.path)
+                Spacer(Modifier.height(8.dp))
+                KeyValueCard(label = "Format", value = entry.name.fileFormatLabel())
                 Spacer(Modifier.height(8.dp))
                 KeyValueCard(label = "Size", value = entry.sizeBytes.toReadableSize())
                 Spacer(Modifier.height(8.dp))

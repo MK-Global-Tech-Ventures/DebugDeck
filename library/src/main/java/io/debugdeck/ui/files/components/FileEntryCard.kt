@@ -1,6 +1,7 @@
 package io.debugdeck.ui.files.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,6 +23,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.debugdeck.files.model.FileEntry
+import io.debugdeck.ui.network.detail.util.fileFormatLabel
+import io.debugdeck.ui.network.detail.util.formatAsDateTime
 import io.debugdeck.ui.network.detail.util.toReadableSize
 import io.debugdeck.ui.theme.NetworkAccentPurple
 
@@ -48,19 +51,25 @@ internal fun FileEntryCard(entry: FileEntry, onClick: () -> Unit) {
                 tint = NetworkAccentPurple,
                 modifier = Modifier.size(20.dp),
             )
-            Text(
-                text = entry.name,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            if (!entry.isDirectory) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = entry.sizeBytes.toReadableSize(),
-                    style = MaterialTheme.typography.labelMedium,
+                    text = entry.name,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = if (entry.isDirectory) {
+                        "Folder · ${entry.lastModified.formatAsDateTime()}"
+                    } else {
+                        "${entry.name.fileFormatLabel()} · ${entry.sizeBytes.toReadableSize()} · " +
+                            entry.lastModified.formatAsDateTime()
+                    },
+                    style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Icon(

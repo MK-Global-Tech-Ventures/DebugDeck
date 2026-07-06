@@ -24,3 +24,7 @@ internal fun Long.toReadableSizeParts(): Pair<String, String> = when {
     this < 1_048_576 -> (this / 1024).toString() to "KB"
     else -> (this / 1_048_576).toString() to "MB"
 }
+
+/** Derives a short uppercase format label from a file name's extension, e.g. "PNG", "JSON". */
+internal fun String.fileFormatLabel(): String =
+    substringAfterLast('.', missingDelimiterValue = "").uppercase().ifBlank { "FILE" }

@@ -1,6 +1,7 @@
 package io.debugdeck.ui.preferences.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,7 +26,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.debugdeck.preferences.model.PreferenceFile
 import io.debugdeck.ui.network.detail.components.CountBadge
+import io.debugdeck.ui.network.detail.util.formatAsDateTime
+import io.debugdeck.ui.network.detail.util.toReadableSize
 import io.debugdeck.ui.theme.NetworkAccentPurple
+
+private const val PREFERENCE_FILE_FORMAT = "XML"
 
 /**
  * List item for one SharedPreferences file, shown on the Preferences Inspector list screen.
@@ -57,15 +62,24 @@ internal fun PreferenceFileCard(file: PreferenceFile, onClick: () -> Unit) {
                     tint = NetworkAccentPurple,
                     modifier = Modifier.size(20.dp),
                 )
-                Text(
-                    text = file.name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = file.name,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = "$PREFERENCE_FILE_FORMAT · ${file.sizeBytes.toReadableSize()} · " +
+                            file.lastModified.formatAsDateTime(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 CountBadge(file.entryCount)
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
@@ -99,16 +113,25 @@ private fun LockedPreferenceFileCard(file: PreferenceFile) {
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
             )
-            Text(
-                text = file.name,
-                style = MaterialTheme.typography.bodyLarge,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = file.name,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = "$PREFERENCE_FILE_FORMAT · ${file.sizeBytes.toReadableSize()} · " +
+                        file.lastModified.formatAsDateTime(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             Text(
                 text = "Encrypted",
                 style = MaterialTheme.typography.labelMedium,

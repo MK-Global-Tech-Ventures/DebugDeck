@@ -11,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.List
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,10 +32,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.debugdeck.preferences.model.PreferenceEntry
 import io.debugdeck.ui.components.DebugDeckSearchBar
+import io.debugdeck.ui.components.KeyValueCard
 import io.debugdeck.ui.network.detail.components.CountBadge
 import io.debugdeck.ui.network.detail.components.DetailSectionCard
 import io.debugdeck.ui.network.detail.components.EmptyStateCard
 import io.debugdeck.ui.network.detail.components.SectionHeader
+import io.debugdeck.ui.network.detail.util.formatAsDateTime
+import io.debugdeck.ui.network.detail.util.toReadableSize
 import io.debugdeck.ui.preferences.detail.components.PreferenceEntryRow
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -105,6 +109,17 @@ internal fun PreferencesDetailScreenContent(
                 }
                 return@Column
             }
+
+            DetailSectionCard {
+                SectionHeader(title = "File Info", icon = Icons.Outlined.Info)
+                KeyValueCard(label = "Format", value = "XML")
+                Spacer(Modifier.height(8.dp))
+                KeyValueCard(label = "Size", value = uiState.sizeBytes.toReadableSize())
+                Spacer(Modifier.height(8.dp))
+                KeyValueCard(label = "Last Modified", value = uiState.lastModified.formatAsDateTime())
+            }
+
+            Spacer(Modifier.height(20.dp))
 
             DetailSectionCard {
                 SectionHeader(

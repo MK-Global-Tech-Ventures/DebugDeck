@@ -19,22 +19,30 @@ internal class PreferencesRepository(private val context: Context) {
         sharedPrefsDir()
             .listFiles { file -> file.extension == "xml" }
             .orEmpty()
-            .map { file -> file.nameWithoutExtension }
-            .sorted()
-            .map { name ->
-                val entries = readAll(name)
-                PreferenceFile(
-                    name = name,
-                    entryCount = entries.size,
-                    isEncrypted = entries.keys.containsAll(ENCRYPTED_PREFS_KEYSET_KEYS),
-                )
-            }
+            .sortedBy { it.nameWithoutExtension.lowercase() }
+            .map { file -> fileMetadata(file) }
     }
 
     suspend fun readEntries(fileName: String): List<PreferenceEntry> = withContext(Dispatchers.IO) {
         readAll(fileName)
             .map { (key, value) -> PreferenceEntry(key = key, value = value.toPreferenceValue()) }
             .sortedBy { it.key.lowercase() }
+    }
+
+    suspend fun fileMetadata(fileName: String): PreferenceFile = withContext(Dispatchers.IO) {
+        fileMetadata(File(sharedPrefsDir(), "$fileName.xml"))
+    }
+
+    private fun fileMetadata(file: File): PreferenceFile {
+        val name = file.nameWithoutExtension
+        val entries = readAll(name)
+        return PreferenceFile(
+            name = name,
+            entryCount = entries.size,
+            sizeBytes = file.length(),
+            lastModified = file.lastModified(),
+            isEncrypted = entries.keys.containsAll(ENCRYPTED_PREFS_KEYSET_KEYS),
+        )
     }
 
     private fun readAll(fileName: String): Map<String, Any?> =
